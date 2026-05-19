@@ -156,7 +156,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         {/* Footer */}
         <div className="border-t border-outline-variant px-2 py-3 space-y-0.5 shrink-0">
           <NavLink href="/docs" icon="menu_book" label="Documentation" />
-          {session && (
+          {session ? (
             <button
               onClick={() => signOut({ callbackUrl: "/auth/signin" })}
               className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-on-surface-variant hover:text-error hover:bg-error-container/30 transition-colors"
@@ -166,6 +166,16 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               </span>
               <span>Sign out</span>
             </button>
+          ) : (
+            <Link
+              href="/auth/signin"
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-primary hover:bg-primary-container/40 transition-colors font-medium"
+            >
+              <span className="material-symbols-outlined shrink-0" style={{ fontSize: 16 }}>
+                login
+              </span>
+              <span>Sign In</span>
+            </Link>
           )}
         </div>
       </aside>

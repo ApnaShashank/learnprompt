@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/providers/AuthProvider";
 import BottomNav from "@/components/layout/BottomNav";
+import PageLoader from "@/components/common/PageLoader";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -44,6 +45,7 @@ export default function RootLayout({
         suppressHydrationWarning
       >
         <AuthProvider>
+          <PageLoader />
           {children}
           <BottomNav />
         </AuthProvider>

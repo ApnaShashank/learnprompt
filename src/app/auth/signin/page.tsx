@@ -115,9 +115,9 @@ export default function SignInPage() {
 
         <p className="text-center text-xs text-on-surface-variant mt-6">
           Don't have an account?{" "}
-          <a href="#" className="text-primary hover:underline">
-            Request access
-          </a>
+          <Link href="/auth/signup" className="text-primary hover:underline font-medium">
+            Sign up
+          </Link>
         </p>
       </div>
     </div>
