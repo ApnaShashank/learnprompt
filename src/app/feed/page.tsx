@@ -2,6 +2,7 @@
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { useState, useEffect } from "react";
+import Image from "next/image";
 
 export default function FeedPage() {
   const [activeTab, setActiveTab] = useState("Trending");
@@ -180,11 +181,13 @@ export default function FeedPage() {
                 <div className="flex flex-col md:flex-row items-stretch">
                   {/* Image */}
                   {item.image && (
-                    <div className="w-full md:w-64 h-48 md:h-auto shrink-0 overflow-hidden relative min-h-[200px] bg-surface-container-high border-b md:border-b-0 md:border-r border-outline-variant/60">
-                      <img
+                    <div className="w-full md:w-64 h-48 md:h-auto shrink-0 overflow-hidden relative min-h-[200px] bg-surface-container-low border-b md:border-b-0 md:border-r border-outline-variant/60 flex items-center justify-center">
+                      <Image
                         src={item.image}
                         alt={item.title}
-                        className="w-full h-full object-cover absolute inset-0 group-hover/card:scale-105 transition-transform duration-500"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 256px"
+                        className="object-contain p-2 group-hover/card:scale-105 transition-transform duration-500"
                       />
                     </div>
                   )}
@@ -194,11 +197,15 @@ export default function FeedPage() {
                       {/* Author Header */}
                       <div className="flex items-center justify-between gap-3 mb-3">
                         <div className="flex items-center gap-2">
-                          <img
-                            src={`https://api.dicebear.com/7.x/initials/svg?seed=${item.author}&backgroundColor=8b5cf6`}
-                            alt={item.author}
-                            className="w-6 h-6 rounded-full border border-outline-variant shrink-0"
-                          />
+                          <div className="w-6 h-6 rounded-full overflow-hidden border border-outline-variant shrink-0 relative">
+                            <Image
+                              src={`https://api.dicebear.com/7.x/initials/svg?seed=${item.author}&backgroundColor=8b5cf6`}
+                              alt={item.author}
+                              fill
+                              sizes="24px"
+                              className="object-cover"
+                            />
+                          </div>
                           <span className="text-xs font-semibold text-on-surface truncate max-w-[140px]">
                             {item.author}
                           </span>

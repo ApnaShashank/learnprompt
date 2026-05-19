@@ -1,4 +1,5 @@
 import DashboardLayout from "@/components/layout/DashboardLayout";
+import Image from "next/image";
 
 const leaders = [
   { rank: 1, name: "Arjun Shah", username: "@arjunbuilds", prompts: 340, upvotes: "12.4k", badges: ["🏆", "⚡"] },
@@ -36,13 +37,17 @@ export default function LeaderboardPage() {
               key={l.rank}
               className={`card p-4 text-center flex flex-col items-center ${i === 1 ? "border-primary/30" : ""}`}
             >
-              <img
-                src={`https://api.dicebear.com/7.x/initials/svg?seed=${l.name}&backgroundColor=8b5cf6`}
-                alt={l.name}
-                className={`rounded-full border-2 mb-3 ${
-                  i === 1 ? "w-14 h-14 border-primary" : "w-10 h-10 border-outline"
-                }`}
-              />
+              <div className={`rounded-full border-2 mb-3 relative overflow-hidden shrink-0 ${
+                i === 1 ? "w-14 h-14 border-primary" : "w-10 h-10 border-outline"
+              }`}>
+                <Image
+                  src={`https://api.dicebear.com/7.x/initials/svg?seed=${l.name}&backgroundColor=8b5cf6`}
+                  alt={l.name}
+                  fill
+                  sizes={i === 1 ? "56px" : "40px"}
+                  className="object-cover"
+                />
+              </div>
               <span className={`text-lg font-bold ${rankBadge(l.rank)}`}>#{l.rank}</span>
               <p className="text-xs font-semibold text-on-surface mt-1 truncate w-full">{l.name}</p>
               <p className="text-xs text-on-surface-variant">{l.upvotes} ↑</p>
@@ -66,11 +71,15 @@ export default function LeaderboardPage() {
             >
               <span className={`col-span-1 text-sm font-bold ${rankBadge(l.rank)}`}>{l.rank}</span>
               <div className="col-span-8 sm:col-span-5 flex items-center gap-2.5">
-                <img
-                  src={`https://api.dicebear.com/7.x/initials/svg?seed=${l.name}&backgroundColor=8b5cf6`}
-                  alt={l.name}
-                  className="w-7 h-7 rounded-full border border-outline-variant shrink-0"
-                />
+                <div className="w-7 h-7 rounded-full border border-outline-variant shrink-0 relative overflow-hidden">
+                  <Image
+                    src={`https://api.dicebear.com/7.x/initials/svg?seed=${l.name}&backgroundColor=8b5cf6`}
+                    alt={l.name}
+                    fill
+                    sizes="28px"
+                    className="object-cover"
+                  />
+                </div>
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-on-surface truncate">{l.name}</p>
                   <p className="text-xs text-on-surface-variant truncate">{l.username}</p>

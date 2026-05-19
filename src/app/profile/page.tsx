@@ -2,6 +2,7 @@
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import { useSession } from "next-auth/react";
+import Image from "next/image";
 
 const stats = [
   { label: "Prompts published", value: "34" },
@@ -27,11 +28,15 @@ export default function ProfilePage() {
       <div className="p-6 max-w-4xl mx-auto">
         {/* Profile header */}
         <div className="card p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-          <img
-            src={`https://api.dicebear.com/7.x/initials/svg?seed=${name}&backgroundColor=6366f1`}
-            alt={name}
-            className="w-16 h-16 rounded-full border-2 border-primary/30 shrink-0"
-          />
+          <div className="w-16 h-16 rounded-full border-2 border-primary/30 shrink-0 relative overflow-hidden">
+            <Image
+              src={`https://api.dicebear.com/7.x/initials/svg?seed=${name}&backgroundColor=6366f1`}
+              alt={name}
+              fill
+              sizes="64px"
+              className="object-cover"
+            />
+          </div>
           <div className="flex-1 min-w-0">
             <h2 className="text-lg font-bold text-on-surface">{name}</h2>
             <p className="text-sm text-on-surface-variant">{email}</p>

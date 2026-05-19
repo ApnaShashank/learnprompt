@@ -4,6 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
 import ThemeToggle from "@/components/common/ThemeToggle";
+import Image from "next/image";
 
 interface HeaderProps {
   onMenuOpen: () => void;
@@ -105,11 +106,15 @@ export default function Header({ onMenuOpen }: HeaderProps) {
       {/* Profile */}
       {status === "authenticated" && (
         <div className="flex items-center gap-2">
-          <img
-            src={`https://api.dicebear.com/7.x/initials/svg?seed=${session.user?.name || "U"}&backgroundColor=8b5cf6`}
-            alt="avatar"
-            className="w-7 h-7 rounded-full border border-outline-variant"
-          />
+          <div className="w-7 h-7 rounded-full border border-outline-variant relative overflow-hidden shrink-0">
+            <Image
+              src={`https://api.dicebear.com/7.x/initials/svg?seed=${session.user?.name || "U"}&backgroundColor=8b5cf6`}
+              alt="avatar"
+              fill
+              sizes="28px"
+              className="object-cover"
+            />
+          </div>
           <span className="hidden md:block text-sm font-medium text-on-surface max-w-[120px] truncate">
             {session.user?.name}
           </span>
